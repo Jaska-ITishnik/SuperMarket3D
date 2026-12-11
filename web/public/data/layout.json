@@ -1,0 +1,28 @@
+{
+  "hall": { "x0": 0, "x1": 20, "z0": -32, "z1": 0, "height": 4 },
+  "entrance": { "x0": 14, "x1": 19 },
+  "spawn": { "x": 16.5, "z": -1.6, "yaw": 0 },
+  "fixtures": [
+    { "id": "co1", "type": "checkout", "x": 2.2, "z": -4.2, "rot": 90, "w": 2.6 },
+    { "id": "co2", "type": "checkout", "x": 5.2, "z": -4.2, "rot": 90, "w": 2.6 },
+    { "id": "co3", "type": "checkout", "x": 8.2, "z": -4.2, "rot": 90, "w": 2.6 },
+
+    { "id": "pr1", "type": "produce", "x": 17.2, "z": -8.2, "rot": 270, "w": 4, "cats": ["fruit"] },
+    { "id": "pr2", "type": "produce", "x": 17.2, "z": -13.4, "rot": 270, "w": 4, "cats": ["veg"] },
+    { "id": "sc1", "type": "scale", "x": 19.4, "z": -10.8, "rot": 270, "w": 0.5 },
+
+    { "id": "g1", "type": "gondola", "x": 3.0,  "z": -12.5, "rot": 90, "w": 7, "cats": ["grocery"] },
+    { "id": "g2", "type": "gondola", "x": 6.5,  "z": -12.5, "rot": 90, "w": 7, "cats": ["hot", "cookies"] },
+    { "id": "g3", "type": "gondola", "x": 10.0, "z": -12.5, "rot": 90, "w": 7, "cats": ["snacks"] },
+    { "id": "g4", "type": "gondola", "x": 13.5, "z": -12.5, "rot": 90, "w": 7, "cats": ["sweets"] },
+    { "id": "g5", "type": "gondola", "x": 3.0,  "z": -22.5, "rot": 90, "w": 7, "cats": ["water"] },
+    { "id": "g6", "type": "gondola", "x": 6.5,  "z": -22.5, "rot": 90, "w": 7, "cats": ["drinks"] },
+    { "id": "g7", "type": "gondola", "x": 10.0, "z": -22.5, "rot": 90, "w": 7, "cats": ["household"] },
+    { "id": "g8", "type": "gondola", "x": 13.5, "z": -22.5, "rot": 90, "w": 7, "cats": ["cookies", "sweets"] },
+
+    { "id": "fr1", "type": "fridge", "x": 10.0, "z": -31.6, "rot": 0, "w": 16, "cats": ["dairy"] },
+    { "id": "ws1", "type": "wallShelf", "x": 0.3, "z": -18.0, "rot": 90, "w": 11, "cats": ["grocery", "household"] },
+    { "id": "ws2", "type": "wallShelf", "x": 19.7, "z": -25.0, "rot": 270, "w": 8, "cats": ["bakery"] },
+    { "id": "fz1", "type": "freezer", "x": 17.0, "z": -22.0, "rot": 90, "w": 5, "cats": ["frozen"] }
+  ]
+}

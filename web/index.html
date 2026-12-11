@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#138a43">
+    <title>Havas 3D — norasmiy demo</title>
+    <meta name="description"
+          content="Havas 3D: supermarket bo‘ylab 3D sayr, savat va demo kassa. Norasmiy namoyish loyihasi.">
+    <meta property="og:title" content="Havas 3D — norasmiy demo">
+    <meta property="og:description"
+          content="Brauzerda 3D supermarket: yuring, mahsulot oling, kassada demo to‘lov qiling.">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="noindex">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="3D do‘kon"></canvas>
+
+<main id="boot" class="boot">
+    <div class="boot-card">
+        <div class="boot-logo" aria-hidden="true">H</div>
+        <h1>Havas 3D</h1>
+        <p class="boot-lead" data-i18n="boot.lead"></p>
+        <div class="seg boot-langs" role="group" aria-label="Til / Язык / Language">
+            <button class="seg-btn" data-lang="uz">O‘zbek</button>
+            <button class="seg-btn" data-lang="ru">Русский</button>
+            <button class="seg-btn" data-lang="en">English</button>
+        </div>
+        <div id="boot-progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+             aria-valuenow="0" aria-labelledby="boot-stage">
+            <div id="boot-bar" class="progress-bar"></div>
+        </div>
+        <p id="boot-stage" class="boot-stage" aria-live="polite">…</p>
+        <button id="enter" class="btn primary big" disabled data-i18n="boot.enter"></button>
+        <p class="boot-keys only-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span
+                data-i18n="help.move"></span> · <kbd>E</kbd> <span data-i18n="act.take"></span> · <kbd>H</kbd> <span
+                data-i18n="hud.help"></span></p>
+        <p class="boot-alt"><a href="?mode=2d" data-i18n="boot.open2d"></a></p>
+        <p id="boot-backend" class="boot-backend"></p>
+        <p class="boot-disclaimer" data-i18n="demo.disclaimer"></p>
+    </div>
+</main>
+
+<div id="hud" class="hud" hidden></div>
+<div id="c2" class="c2" hidden></div>
+<div id="panels" class="panels" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="sr" class="sr" aria-live="polite"></div>
+
+<section id="error" class="boot" role="alert" hidden>
+    <div class="boot-card">
+        <h1 data-i18n="err.title">3D ochilmadi</h1>
+        <p data-i18n="err.text">Brauzeringiz WebGPU ham, WebGL 2 ham bermadi. Do‘konni oddiy katalog ko‘rinishida
+            ochishingiz mumkin.</p>
+        <p class="boot-backend" id="error-detail"></p>
+        <a class="btn primary big" href="?mode=2d" data-i18n="boot.open2d">2D katalogni ochish</a>
+        <p><a href="./" data-i18n="err.retry">Qayta urinish</a></p>
+    </div>
+</section>
+<noscript><p style="padding:2em;font:16px sans-serif">Havas 3D uchun JavaScript kerak. / Требуется JavaScript.</p>
+</noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Havas 3D — norasmiy demo",
+  "short_name": "Havas 3D",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#f6f3ec",
+  "theme_color": "#138a43",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
