@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { HAVAS_HEX, LOGO_ASPECT } from '../brand';
+import { LOGO_ASPECT } from '../brand';
 
 /** Inside of a container, in its local space: products are packed into this box. */
 export interface Inner {
@@ -58,8 +58,8 @@ function wireTexture(): THREE.CanvasTexture {
 let mats: { plastic: THREE.Material; handle: THREE.Material; wire: THREE.Material; steel: THREE.Material; rubber: THREE.Material } | null = null;
 function materials() {
   mats ??= {
-    plastic: new THREE.MeshStandardMaterial({ color: HAVAS_HEX.orange, roughness: 0.45, map: slotTexture(), alphaTest: 0.5, side: THREE.DoubleSide }),
-    handle: new THREE.MeshStandardMaterial({ color: HAVAS_HEX.green, roughness: 0.5 }),
+    plastic: new THREE.MeshStandardMaterial({ color: 0x3aa83a, roughness: 0.45, map: slotTexture(), alphaTest: 0.5, side: THREE.DoubleSide }),
+    handle: new THREE.MeshStandardMaterial({ color: 0x2f8a30, roughness: 0.5 }),
     wire: new THREE.MeshStandardMaterial({ color: 0xd8dde2, roughness: 0.3, metalness: 0.85, map: wireTexture(), alphaTest: 0.5, side: THREE.DoubleSide }),
     steel: new THREE.MeshStandardMaterial({ color: 0xcfd5da, roughness: 0.3, metalness: 0.85 }),
     rubber: new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.9 }),
@@ -77,7 +77,7 @@ function panel(w: number, h: number, mat: THREE.Material, x: number, y: number, 
   return m;
 }
 
-/** Hand basket in Havas orange with green handles. Origin: centre of the floor. */
+/** Green plastic hand basket, as stacked at the Havas entrance. Origin: centre of the floor. */
 export function buildBasket(): ContainerModel {
   const { plastic, handle } = materials();
   const W = 0.42;
@@ -90,7 +90,7 @@ export function buildBasket(): ContainerModel {
     panel(D, H, plastic, W / 2, H / 2, 0, Math.PI / 2, 0, [1.5, 1]),
     panel(D, H, plastic, -W / 2, H / 2, 0, -Math.PI / 2, 0, [1.5, 1]),
   );
-  const floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.01, D), new THREE.MeshStandardMaterial({ color: HAVAS_HEX.orange, roughness: 0.5 }));
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.01, D), new THREE.MeshStandardMaterial({ color: 0x3aa83a, roughness: 0.5 }));
   floor.position.y = 0.005;
   const bar = (w: number, d: number, x: number, z: number) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.02, d), handle);

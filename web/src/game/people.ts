@@ -1,5 +1,4 @@
 import * as THREE from 'three/webgpu';
-import { HAVAS } from '../brand';
 import { SPEC, fixtureAABB, rotRad, toWorld } from '../core/fixtures';
 import type { NavGrid, Pt } from '../core/pathfind';
 import type { Placement } from '../core/placement';
@@ -220,14 +219,14 @@ export class People {
 
     // Cashiers: Havas green shirts.
     for (const lane of this.lanes) {
-      const n = make('cashier', { skin: pick(SKIN), hair: pick(HAIR), shirt: HAVAS.green, pants: '#1f1f1f', shoes: '#151515' }, rand(1.62, 1.78));
+      const n = make('cashier', { skin: pick(SKIN), hair: pick(HAIR), shirt: '#3fae3a', pants: '#1f1f1f', shoes: '#151515' }, rand(1.62, 1.78));
       this.place(n, lane.cashier[0], lane.cashier[1], lane.cashierYaw);
       lane.cashierNpc = n;
       this.npcs.push(n);
     }
-    // Floor staff: orange shirts, stocking shelves.
+    // Floor staff: the same green Havas T-shirts, stocking shelves.
     for (let i = 0; i < this.opts.staff; i++) {
-      const n = make('staff', { skin: pick(SKIN), hair: pick(HAIR), shirt: HAVAS.orange, pants: '#26323a', shoes: '#151515' }, rand(1.65, 1.8));
+      const n = make('staff', { skin: pick(SKIN), hair: pick(HAIR), shirt: '#3fae3a', pants: '#26323a', shoes: '#151515' }, rand(1.65, 1.8));
       const sp = pick(this.spots);
       this.place(n, sp.x, sp.z, this.yawTo(sp.x, sp.z, sp.face));
       n.state = 'browse';
@@ -241,7 +240,7 @@ export class People {
       const outfit = { skin: pick(SKIN), hair: pick(HAIR), shirt: pick(SHIRT), pants: pick(PANTS), shoes: pick(['#151515', '#3b2a1a', '#e5e5e5']) };
       const n = make('shopper', outfit, rand(1.55, 1.85));
       const r = Math.random();
-      n.carryKind = r < 0.5 ? 'basket' : r < 0.8 ? 'trolley' : 'none';
+      n.carryKind = (r < 0.7 ? 'basket' : 'none') as Npc['carryKind']; // Havas shoppers use green baskets (no trolleys in the store)
       if (n.carryKind !== 'none') {
         n.container = n.carryKind === 'basket' ? buildBasket() : buildTrolley(this.opts.logo);
         n.root.add(n.container.group);

@@ -31,7 +31,14 @@ Yangi mahsulot: `catalog.json`ga bitta yozuv (`pack`, `dims`, `colors`, `art`) â
 Haqiqiy qadoq rasmi: rasmni `public/products/` ga qo'ying va mahsulotga `"image": "products/<id>.webp"` qo'shing â€”
 rasm mahsulotning old tomoniga bosiladi (yon tomonlari, shtrix-kod va shakl avtomatik qoladi).
 
-Qadoq shakllari (`pack`): `box`, `carton` (sut/sharbat), `can`, `cup` (yogurt), `bottle`, `pouch`, `tray`, `produce`.
+Qadoq shakllari (`pack`): `box`, `carton` (sut/sharbat), `can`, `cup` (yogurt), `jar` (shisha banka), `bottle`, `pouch`, `tray`, `stick` (kolbasa), `produce`.
+
+## Do'kon modeli
+
+Zal va jihozlar Havas do'konining obzor videosidan olingan modelga qurilgan: `../docs/havas-store-model.md`
+(ochiq shift va LED chiziqlar, yashil friz va sariq narx plakatlari, kulrang metall javonlar, karton lotoklar,
+yog'och non javoni, shisha eshikli muzlatkichlar, yashil yashikli sabzavot stendi, muzlatkich+javon kombinatsiyasi,
+sim savatlar, paletlar, kassa). Jihoz turlari: `src/core/fixtures.ts` (`SPEC`), joylashuv: `public/data/layout.json`.
 
 ## Brend va resurslar
 

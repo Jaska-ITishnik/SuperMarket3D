@@ -184,6 +184,34 @@ function bottle(p: Product, cell: Cell, segs: number) {
   return g;
 }
 
+function jar(p: Product, cell: Cell, segs: number) {
+  // Glass jar: rounded shoulder, metal twist-off lid; label band in the middle.
+  const [w, h] = p.dims;
+  const g = lathe(
+    [[0, 0], [0.86, 0], [0.97, 0.03], [1, 0.1], [1, 0.14], [1, 0.72], [1, 0.76], [0.94, 0.84], [0.84, 0.86],
+     [0.86, 0.87], [0.86, 1], [0, 1]],
+    w / 2, h, segs,
+  );
+  mapUV(g, p.dims, cell, (_n, t) => (t >= 0.865 ? 'cap' : inBand(t, 0.14, 0.72) ? 'wrap' : 'bg'), [0.14, 0.72]);
+  return g;
+}
+
+function stick(p: Product, cell: Cell, segs: number) {
+  // Sausage in casing, lying along Z: label wraps round the middle, clipped ends.
+  const [w, h, d] = p.dims;
+  const r = Math.min(w, h) / 2;
+  const g = lathe(
+    [[0, 0], [0.35, 0.005], [0.85, 0.03], [1, 0.08], [1, 0.25], [1, 0.75], [1, 0.92], [0.85, 0.97], [0.35, 0.995], [0, 1]],
+    r, d, segs,
+  );
+  mapUV(g, [w, d, h], cell, (_n, t) => (inBand(t, 0.25, 0.75) ? 'wrap' : 'bg'), [0.25, 0.75]);
+  // Lathe axis is Y: lay it along Z, bottom on the floor.
+  g.rotateY(Math.PI); // label up once laid down
+  g.rotateX(Math.PI / 2);
+  g.translate(0, r, -d / 2);
+  return g;
+}
+
 function pouch(p: Product, cell: Cell) {
   const [w, h, d] = p.dims;
   const g = new THREE.BoxGeometry(w, h, d, 6, 10, 1);
@@ -269,6 +297,8 @@ export function productGeometry(p: Product, cell: Cell, detail = 20): THREE.Buff
     case 'carton': return carton(p, cell);
     case 'can': return can(p, cell, detail);
     case 'cup': return cup(p, cell, detail);
+    case 'jar': return jar(p, cell, detail);
+    case 'stick': return stick(p, cell, detail);
     case 'bottle': return bottle(p, cell, detail);
     case 'pouch': return pouch(p, cell);
     case 'tray': return tray(p, cell);
@@ -288,6 +318,8 @@ export function packMaterials(map: THREE.Texture, rich: boolean): Record<Pack, T
     tray: glossy(0.35),
     can: glossy(0.28, 0.55),
     cup: glossy(0.3),
+    jar: glossy(0.1),
+    stick: glossy(0.35),
     bottle: glossy(0.12),
     pouch: glossy(0.3, 0.12),
     produce: glossy(0.42),

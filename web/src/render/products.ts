@@ -109,3 +109,75 @@ export function buildTags(placement: Placement, atlas: TagAtlas, tex: THREE.Text
   mesh.name = 'price-tags';
   return mesh;
 }
+
+/** Open cardboard tray (shelf-ready packaging) or plastic crate, unit size: floor at y=0, front at +Z. */
+function holderGeometry(kind: 'tray' | 'crate'): THREE.BufferGeometry {
+  const front = kind === 'tray' ? 0.38 : 1;
+  const P: number[] = [];
+  const quad = (a: number[], b: number[], c: number[], d: number[]) => P.push(...a, ...b, ...c, ...a, ...c, ...d);
+  const x0 = -0.5, x1 = 0.5, z0 = -0.5, z1 = 0.5;
+  quad([x0, 0, z1], [x1, 0, z1], [x1, 0, z0], [x0, 0, z0]); // floor
+  quad([x0, 0, z0], [x1, 0, z0], [x1, 1, z0], [x0, 1, z0]); // back
+  quad([x0, 0, z1], [x1, 0, z1], [x1, front, z1], [x0, front, z1]); // front lip
+  // Sides: full height at the back, sloping down to the lip (trays) or straight (crates).
+  quad([x1, 0, z1], [x1, 0, z0], [x1, 1, z0], [x1, front, z1]);
+  quad([x0, 0, z0], [x0, 0, z1], [x0, front, z1], [x0, 1, z0]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  // Planar UVs (x/z on the floor, x/y elsewhere) for the crate slot texture.
+  const uv: number[] = [];
+  for (let i = 0; i < P.length; i += 3) uv.push(P[i] + 0.5 + P[i + 2], P[i + 1] + P[i + 2] * 0.3);
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.computeVertexNormals();
+  return g;
+}
+
+function crateTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#fff';
+  g.fillRect(0, 0, 64, 64);
+  g.globalCompositeOperation = 'destination-out';
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 4; x++) g.fillRect(4 + x * 15, 8 + y * 28, 9, 18);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(3, 2);
+  return t;
+}
+
+/** All shelf-ready trays and produce crates as two instanced meshes. */
+export function buildHolders(placement: Placement, catalog: Catalog): THREE.Group {
+  const group = new THREE.Group();
+  const kraft = new THREE.Color(0xc29a68);
+  for (const kind of ['tray', 'crate'] as const) {
+    const list = placement.holders.filter((h) => h.kind === kind);
+    if (!list.length) continue;
+    const mat =
+      kind === 'tray'
+        ? new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, side: THREE.DoubleSide })
+        : new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, side: THREE.DoubleSide, map: crateTexture(), alphaTest: 0.5 });
+    const mesh = new THREE.InstancedMesh(holderGeometry(kind), mat, list.length);
+    const m = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const up = new THREE.Vector3(0, 1, 0);
+    const col = new THREE.Color();
+    list.forEach((h, i) => {
+      q.setFromAxisAngle(up, h.ry);
+      m.compose(new THREE.Vector3(h.x, h.y, h.z), q, new THREE.Vector3(h.w, h.h, h.d));
+      mesh.setMatrixAt(i, m);
+      if (kind === 'tray') {
+        // Kraft with a hint of the product's print colour and some variation between boxes.
+        col.copy(kraft).lerp(new THREE.Color(catalog.products[h.p].colors.bg), 0.18).offsetHSL(0, 0, ((i * 37) % 10) / 200 - 0.025);
+      } else {
+        const id = catalog.products[h.p].id;
+        col.set(/uzum|shaftoli|qalampir/.test(id) ? 0x2b2b2b : 0x39a83a);
+      }
+      mesh.setColorAt(i, col);
+    });
+    mesh.computeBoundingSphere();
+    mesh.name = `${kind}s`;
+    group.add(mesh);
+  }
+  return group;
+}

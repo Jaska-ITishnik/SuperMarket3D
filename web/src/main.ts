@@ -10,7 +10,7 @@ import './styles.css';
 import * as THREE from 'three/webgpu';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Cart, MAX_PCS } from './core/cart';
-import { SPEC, fixtureAABB, standSpot } from './core/fixtures';
+import { SPEC, fixtureAABB, rotRad, standSpot } from './core/fixtures';
 import { applyDom, loc, setDict, setLang, t } from './core/i18n';
 import { NavGrid } from './core/pathfind';
 import { placeProducts } from './core/placement';
@@ -26,11 +26,11 @@ import { Player } from './game/player';
 import { Sfx } from './game/sfx';
 import { People } from './game/people';
 import { loadLogo } from './brand';
-import { Carrier, buildBasket, buildTrolley, type ContainerModel } from './render/carrier';
+import { Carrier, buildBasket, type ContainerModel } from './render/carrier';
 import { buildFixtures } from './render/fixtures';
 import { buildHall } from './render/hall';
 import { buildLabelAtlas, buildTagAtlas, type Atlas } from './render/labels';
-import { ProductField, buildTags } from './render/products';
+import { ProductField, buildHolders, buildTags } from './render/products';
 import { QUALITY, createRenderer, watchWebGPU } from './render/renderer';
 import { $ } from './ui/dom';
 import { UI, type GuideRequest, type UIHost } from './ui/ui';
@@ -210,7 +210,7 @@ async function start3d(
   await nextFrame();
   const placement = placeProducts(layout, catalog);
   const field = new ProductField(catalog, placement, labels, labelTex, rich);
-  scene.add(field.group, buildTags(placement, tagAtlas, tagTex));
+  scene.add(field.group, buildTags(placement, tagAtlas, tagTex), buildHolders(placement, catalog));
 
   const boxes = layout.fixtures.map(fixtureAABB);
   const nav = new NavGrid(layout.hall, boxes);
@@ -235,13 +235,14 @@ async function start3d(
   const carrier = new Carrier(scene, basket, productMesh);
   let trolley: ContainerModel | null = null;
   const parked: ContainerModel[] = [];
-  const ent = layout.entrance;
-  for (let i = 0; i < 3; i++) {
-    const tr = buildTrolley(logo);
-    tr.group.position.set(ent.x0 - 2.6 - i * 0.62, 0, layout.hall.z1 - 1.05);
-    tr.group.rotation.y = Math.PI;
-    scene.add(tr.group);
-    parked.push(tr);
+  // Stack of green baskets at the entrance (the store has no trolleys).
+  for (const f of layout.fixtures.filter((x) => x.type === 'basketStack')) {
+    for (let i = 0; i < 7; i++) {
+      const bk = buildBasket();
+      bk.group.position.set(f.x, 0.02 + i * 0.075, f.z);
+      bk.group.rotation.y = rotRad(f) + Math.PI / 2;
+      scene.add(bk.group);
+    }
   }
   const fixtureBoxes = layout.fixtures.map(fixtureAABB);
   const trolleyBox = (t: ContainerModel) => {

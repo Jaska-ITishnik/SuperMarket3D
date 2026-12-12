@@ -28,15 +28,15 @@ describe('pricing', () => {
     expect(lineTotal(P('kefir'), 3)).toEqual({ total: 35700, saved: 0, free: 0 });
   });
   it('sale saves the difference', () => {
-    expect(lineTotal(P('milk-15'), 2)).toEqual({ total: 25800, saved: 4000, free: 0 });
+    expect(lineTotal(P('sut-25'), 2)).toEqual({ total: 25800, saved: 3200, free: 0 });
   });
   it('1+1: every second item is free', () => {
-    expect(lineTotal(P('yogurt-straw'), 3)).toEqual({ total: 13000, saved: 6500, free: 1 });
-    expect(lineTotal(P('yogurt-straw'), 4).free).toBe(2);
+    expect(lineTotal(P('danone-straw'), 3)).toEqual({ total: 11000, saved: 5500, free: 1 });
+    expect(lineTotal(P('danone-straw'), 4).free).toBe(2);
   });
   it('weighed goods round to whole sum', () => {
-    expect(lineTotal(P('apple'), 0.755).total).toBe(10570);
-    expect(lineTotal(P('lemon'), 0.5)).toEqual({ total: 15000, saved: 2000, free: 0 });
+    expect(lineTotal(P('olma'), 0.755).total).toBe(11287);
+    expect(lineTotal(P('shaftoli'), 0.5)).toEqual({ total: 12475, saved: 2000, free: 0 });
   });
   it('VAT 12% is extracted from the inclusive total', () => {
     expect(vatIncluded(112000)).toBe(12000);
@@ -55,8 +55,8 @@ describe('cart', () => {
     cart.add('kefir');
     cart.add('kefir', 200);
     expect(cart.qty('kefir')).toBe(MAX_PCS);
-    cart.add('apple', 0.4567);
-    expect(cart.qty('apple')).toBe(0.457);
+    cart.add('olma', 0.4567);
+    expect(cart.qty('olma')).toBe(0.457);
     cart.add('nope');
     expect(cart.items.has('nope')).toBe(false);
     expect(events).toBe(3); // unknown id is ignored without an event
@@ -67,12 +67,12 @@ describe('cart', () => {
   });
   it('summary totals lines, savings and VAT', () => {
     const cart = new Cart(byId);
-    cart.add('milk-15', 2);
-    cart.add('yogurt-straw', 2);
-    cart.add('apple', 1);
+    cart.add('sut-25', 2);
+    cart.add('danone-straw', 2);
+    cart.add('olma', 1);
     const s = cart.summary();
-    expect(s.total).toBe(25800 + 6500 + 14000);
-    expect(s.saved).toBe(4000 + 6500);
+    expect(s.total).toBe(25800 + 5500 + 14950);
+    expect(s.saved).toBe(3200 + 5500);
     expect(s.count).toBe(5);
     expect(s.vat).toBe(vatIncluded(s.total));
   });
@@ -90,9 +90,9 @@ describe('search', () => {
   });
   it('finds by Uzbek, Russian and English names and brand', () => {
     expect(s.find('sut')[0].cat).toBe('dairy');
-    expect(s.find('молоко').map((p) => p.id)).toContain('milk-32');
-    expect(s.find('chips').length).toBe(2);
-    expect(s.find('oltin').every((p) => p.brand === 'Oltin Don')).toBe(true);
+    expect(s.find('молоко').map((p) => p.id)).toContain('sut-32');
+    expect(s.find("lay's").length).toBe(3);
+    expect(s.find('bulgor').every((p) => p.brand === "Bulg'or" || p.name.uz.includes("Bulg'or"))).toBe(true);
   });
   it('empty query suggests promotions', () => {
     expect(s.find('').every((p) => p.promo)).toBe(true);
@@ -105,7 +105,8 @@ describe('layout and placement', () => {
     for (const p of catalog.products) expect(pl.spots.has(p.id), p.id).toBe(true);
   });
   it('fills shelves with thousands of items and a tag per cell', () => {
-    expect(pl.items.length).toBeGreaterThan(2000);
+    expect(pl.items.length).toBeGreaterThan(8000);
+    expect(pl.holders.length).toBeGreaterThan(300);
     expect(pl.tags.length).toBeGreaterThan(100);
   });
   it('rotation 90 turns the front towards +X', () => {
@@ -140,7 +141,7 @@ describe('navigation', () => {
     }
   });
   it('smoothed path never crosses a fixture', () => {
-    const s = pl.spots.get('milk-32')!;
+    const s = pl.spots.get('sut-32')!;
     const path = nav.findPath(start, [s.x, s.z])!;
     for (let k = 1; k < path.length; k++) expect(nav.lineFree(path[k - 1], path[k])).toBe(true);
     expect(pathLength(path)).toBeGreaterThan(Math.hypot(s.x - start[0], s.z - start[1]) - 0.5);

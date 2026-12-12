@@ -2,7 +2,7 @@ export type Lang = 'uz' | 'ru' | 'en';
 export const LANGS: Lang[] = ['uz', 'ru', 'en'];
 export type L10n = Record<Lang, string>;
 
-export type Pack = 'box' | 'carton' | 'can' | 'cup' | 'bottle' | 'pouch' | 'tray' | 'produce';
+export type Pack = 'box' | 'carton' | 'can' | 'cup' | 'jar' | 'bottle' | 'pouch' | 'tray' | 'stick' | 'produce';
 export type Promo = { type: 'sale'; old: number } | { type: 'bogo' };
 
 export interface Product {
@@ -35,7 +35,24 @@ export interface Catalog {
   products: Product[];
 }
 
-export type FixtureType = 'gondola' | 'wallShelf' | 'fridge' | 'freezer' | 'produce' | 'checkout' | 'scale';
+export type FixtureType =
+  | 'gondola'
+  | 'wallShelf'
+  | 'bakery'
+  | 'glassFridge'
+  | 'multideck'
+  | 'produce'
+  | 'freezerCombo'
+  | 'freezer'
+  | 'wireBin'
+  | 'pallet'
+  | 'melonCage'
+  | 'impulse'
+  | 'checkout'
+  | 'scale'
+  | 'acUnit'
+  | 'basketStack'
+  | 'barrier';
 
 export interface Fixture {
   id: string;
@@ -48,6 +65,8 @@ export interface Fixture {
   /** Length along local X. */
   w: number;
   cats?: string[];
+  /** Categories for the bin part of a combo fixture (freezer below, shelves above). */
+  binCats?: string[];
 }
 
 export interface Layout {

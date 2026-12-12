@@ -32,7 +32,8 @@ export class Search {
     for (const e of this.index) {
       let s = 0;
       for (const t of terms) {
-        if (e.words.some((w) => w.startsWith(t))) s += 2;
+        if (e.words.includes(t)) s += 3; // whole word beats a prefix ("sut" → milk before "sutli shokolad")
+        else if (e.words.some((w) => w.startsWith(t))) s += 2;
         else if (e.text.includes(t)) s += 1;
         else {
           s = -1;

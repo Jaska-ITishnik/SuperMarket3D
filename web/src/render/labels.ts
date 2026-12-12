@@ -1,4 +1,4 @@
-import { FONT, HAVAS } from '../brand';
+import { FONT } from '../brand';
 import { formatSum } from '../core/pricing';
 import type { Product } from '../core/types';
 
@@ -260,54 +260,54 @@ export async function buildLabelAtlas(products: Product[], cell: number): Promis
   return { canvas, cells, frontRect };
 }
 
-/** Shelf price tag in Havas style: yellow tag, green header; promotions get an orange header. */
+/** Shelf price tag as in Havas: yellow label, small name and barcode on the left, big price on the right; promotions orange. */
 export function paintTag(ctx: CanvasRenderingContext2D, p: Product, x: number, y: number, w: number, h: number) {
   const promo = p.promo;
   ctx.save();
   ctx.translate(x, y);
-  ctx.fillStyle = HAVAS.yellow;
+  ctx.fillStyle = promo ? '#f39a1e' : '#f7d900';
   ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = promo ? HAVAS.orange : HAVAS.green;
-  ctx.fillRect(0, 0, w, h * 0.22);
-  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#1b1b1b';
+  ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#ffffff';
-  ctx.font = `700 ${Math.round(h * 0.13)}px ${FONT}`;
-  ctx.fillText(`${p.brand ? p.brand + ' · ' : ''}${p.name.uz}`.slice(0, 34), w * 0.04, h * 0.115, w * (promo ? 0.66 : 0.92));
-  if (promo) {
-    ctx.textAlign = 'right';
-    ctx.font = `900 ${Math.round(h * 0.13)}px ${FONT}`;
-    ctx.fillText('AKSIYA', w * 0.97, h * 0.115);
-    ctx.textAlign = 'left';
-  }
-  ctx.fillStyle = HAVAS.ink;
-  ctx.font = `italic 900 ${Math.round(h * 0.42)}px ${FONT}`;
-  const price = formatSum(p.price, 'uz', false);
-  ctx.fillText(price, w * 0.05, h * 0.57, w * 0.68);
-  const pw = Math.min(w * 0.68, ctx.measureText(price).width);
   ctx.font = `700 ${Math.round(h * 0.12)}px ${FONT}`;
-  ctx.fillText(p.unit === 'kg' ? 'so‘m/kg' : 'so‘m', w * 0.07 + pw, h * 0.66);
-  ctx.font = `600 ${Math.round(h * 0.11)}px ${FONT}`;
-  ctx.fillStyle = '#4b4f52';
-  ctx.fillText(p.size, w * 0.05, h * 0.89);
-  if (promo?.type === 'sale') {
-    ctx.textAlign = 'right';
-    ctx.fillStyle = HAVAS.orange;
-    ctx.font = `800 ${Math.round(h * 0.15)}px ${FONT}`;
-    const old = formatSum(promo.old, 'uz', false);
-    ctx.fillText(old, w * 0.96, h * 0.89);
-    const ow = ctx.measureText(old).width;
-    ctx.fillRect(w * 0.96 - ow, h * 0.885, ow, h * 0.022);
-  } else if (promo?.type === 'bogo') {
-    ctx.fillStyle = HAVAS.orange;
-    ctx.beginPath();
-    ctx.arc(w * 0.86, h * 0.6, h * 0.24, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.textAlign = 'center';
-    ctx.font = `900 ${Math.round(h * 0.2)}px ${FONT}`;
-    ctx.fillText('1+1', w * 0.86, h * 0.61);
+  const name = `${p.name.uz} ${p.size}`.toUpperCase();
+  const words = name.split(' ');
+  let line = '';
+  const lines: string[] = [];
+  for (const wd of words) {
+    const tt = line ? `${line} ${wd}` : wd;
+    if (ctx.measureText(tt).width > w * 0.42 && line) {
+      lines.push(line);
+      line = wd;
+    } else line = tt;
   }
+  if (line) lines.push(line);
+  lines.slice(0, 4).forEach((l, i) => ctx.fillText(l, w * 0.03, h * (0.08 + i * 0.14), w * 0.44));
+  // Barcode under the name.
+  let s = p.id.length * 13;
+  for (let xx = w * 0.04; xx < w * 0.4; ) {
+    s = (s * 9301 + 49297) % 233280;
+    const tw = 1 + (s % 2);
+    if (s % 4) ctx.fillRect(xx, h * 0.72, tw, h * 0.18);
+    xx += tw + 1;
+  }
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.font = `900 ${Math.round(h * 0.4)}px ${FONT}`;
+  ctx.fillText(formatSum(p.price, 'uz', false), w * 0.97, h * (promo?.type === 'sale' ? 0.62 : 0.52), w * 0.52);
+  if (promo?.type === 'sale') {
+    ctx.font = `700 ${Math.round(h * 0.16)}px ${FONT}`;
+    const old = formatSum(promo.old, 'uz', false);
+    ctx.fillText(old, w * 0.97, h * 0.2);
+    const ow = ctx.measureText(old).width;
+    ctx.fillRect(w * 0.97 - ow, h * 0.2, ow, h * 0.025);
+  } else if (promo?.type === 'bogo') {
+    ctx.font = `900 ${Math.round(h * 0.16)}px ${FONT}`;
+    ctx.fillText('1+1', w * 0.97, h * 0.15);
+  }
+  ctx.font = `600 ${Math.round(h * 0.1)}px ${FONT}`;
+  ctx.fillText(p.unit === 'kg' ? 'so‘m/kg' : 'so‘m', w * 0.97, h * 0.88);
   ctx.restore();
 }
 
