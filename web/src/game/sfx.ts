@@ -38,8 +38,9 @@ export class Sfx {
     this.tone(520, 0.1, 'triangle', 0.1);
     this.tone(390, 0.12, 'triangle', 0.08, 0.06);
   }
-  scan() {
-    this.tone(1850, 0.07, 'square', 0.05);
+  /** Till scanner beep; gain 0..1 (distance falloff from the caller). */
+  scan(gain = 1) {
+    if (gain > 0.02) this.tone(1850, 0.07, 'square', 0.05 * gain);
   }
   paid() {
     [523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.18, 'triangle', 0.09, i * 0.09));

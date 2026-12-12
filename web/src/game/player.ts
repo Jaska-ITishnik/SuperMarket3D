@@ -3,7 +3,7 @@ import type { AABB, Layout } from '../core/types';
 import type { Input } from './input';
 
 const EYE = 1.62;
-const RADIUS = 0.3;
+const BASE_RADIUS = 0.3;
 
 /** First-person walker: circle-vs-box collision, no physics library. */
 export class Player {
@@ -15,6 +15,8 @@ export class Player {
   private vz = 0;
   private bobT = 0;
   speed = 0;
+  /** Bigger while pushing a trolley. */
+  radius = BASE_RADIUS;
 
   constructor(spawn: Layout['spawn']) {
     this.x = spawn.x;
@@ -22,7 +24,8 @@ export class Player {
     this.yaw = spawn.yaw;
   }
 
-  update(dt: number, input: Input, boxes: AABB[], hall: Layout['hall']) {
+  update(dt: number, input: Input, boxes: AABB[], hall: Layout['hall'], circles: { x: number; z: number; r: number }[] = []) {
+    const RADIUS = this.radius;
     const [lx, ly] = input.consumeLook();
     this.yaw -= lx;
     this.pitch = Math.max(-1.35, Math.min(1.35, this.pitch - ly));
@@ -39,6 +42,17 @@ export class Player {
     this.x += this.vx * dt;
     this.z += this.vz * dt;
 
+    // People first, then shelves: a person can never push the shopper into a fixture.
+    for (const c of circles) {
+      const dx = this.x - c.x;
+      const dz = this.z - c.z;
+      const d = Math.hypot(dx, dz);
+      const min = RADIUS + c.r;
+      if (d < min && d > 1e-6) {
+        this.x = c.x + (dx / d) * min;
+        this.z = c.z + (dz / d) * min;
+      }
+    }
     for (let pass = 0; pass < 2; pass++) {
       for (const b of boxes) {
         const cx = Math.max(b.minX, Math.min(this.x, b.maxX));

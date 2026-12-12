@@ -1,3 +1,11 @@
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-600.css';
+import '@fontsource/montserrat/latin-700.css';
+import '@fontsource/montserrat/latin-800.css';
+import '@fontsource/montserrat/latin-900.css';
+import '@fontsource/montserrat/latin-900-italic.css';
+import '@fontsource/montserrat/cyrillic-600.css';
+import '@fontsource/montserrat/cyrillic-800.css';
 import './styles.css';
 import * as THREE from 'three/webgpu';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -16,6 +24,9 @@ import { Input } from './game/input';
 import { Picker } from './game/pick';
 import { Player } from './game/player';
 import { Sfx } from './game/sfx';
+import { People } from './game/people';
+import { loadLogo } from './brand';
+import { Carrier, buildBasket, buildTrolley, type ContainerModel } from './render/carrier';
 import { buildFixtures } from './render/fixtures';
 import { buildHall } from './render/hall';
 import { buildLabelAtlas, buildTagAtlas, type Atlas } from './render/labels';
@@ -44,8 +55,10 @@ function makeThumbs(atlas: Atlas) {
     const c = document.createElement('canvas');
     const s = Math.round(64 * Math.min(2, devicePixelRatio));
     c.width = c.height = s;
-    const [x, y, w, hh] = atlas.rect(pi);
-    c.getContext('2d')!.drawImage(atlas.canvas, x, y, w, hh, 0, 0, s, s);
+    const [x, y, w, hh] = atlas.frontRect(pi);
+    const g = c.getContext('2d')!;
+    const k = Math.min(s / w, s / hh);
+    g.drawImage(atlas.canvas, x, y, w, hh, (s - w * k) / 2, (s - hh * k) / 2, w * k, hh * k);
     c.setAttribute('aria-hidden', 'true');
     return c;
   };
@@ -88,7 +101,12 @@ async function boot() {
 
   const want2d = params.get('mode') === '2d';
   const labelPx = want2d ? 128 : QUALITY[settings.quality].label;
-  const labels = buildLabelAtlas(catalog.products, labelPx);
+  // Labels are drawn on canvases: wait for the brand font first (at most 3 s).
+  await Promise.race([
+    Promise.all(['600', '700', '800', '900', 'italic 900'].map((w) => document.fonts.load(`${w} 20px Montserrat`))),
+    new Promise((r) => setTimeout(r, 3000)),
+  ]).catch(() => {});
+  const labels = await buildLabelAtlas(catalog.products, labelPx);
   const thumb = makeThumbs(labels);
 
   if (want2d) {
@@ -156,10 +174,13 @@ async function start3d(
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xd9d3c7);
   const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.05, 80);
+  scene.add(camera); // the held basket is a child of the camera
+  const logo = await loadLogo();
+  const rich = settings.quality !== 'low';
 
   stage('boot.shelves', 28);
   await nextFrame();
-  const hall = buildHall(layout, catalog);
+  const hall = buildHall(layout, catalog, logo);
   scene.add(hall.group, buildFixtures(layout.fixtures));
   scene.add(new THREE.HemisphereLight(0xffffff, 0xcabfae, 1.5));
   const sun = new THREE.DirectionalLight(0xfff6e8, 1.1);
@@ -188,7 +209,7 @@ async function start3d(
   stage('boot.products', 62);
   await nextFrame();
   const placement = placeProducts(layout, catalog);
-  const field = new ProductField(catalog, placement, labels, labelTex);
+  const field = new ProductField(catalog, placement, labels, labelTex, rich);
   scene.add(field.group, buildTags(placement, tagAtlas, tagTex));
 
   const boxes = layout.fixtures.map(fixtureAABB);
@@ -198,6 +219,78 @@ async function start3d(
   scene.add(guide.group, picker.outline);
   const player = new Player(layout.spawn);
   player.apply(camera, false);
+
+  // ── What the shopper carries: a hand basket in view, or a trolley from the bay by the entrance ──
+  const productMesh = (pi: number) => ({
+    geometry: field.meshes[pi].geometry,
+    material: field.meshes[pi].material as THREE.Material,
+    dims: catalog.products[pi].dims,
+  });
+  const basket = buildBasket();
+  // Held low on the right, tilted so its contents are visible.
+  basket.group.position.set(0.36, -0.56, -0.7);
+  basket.group.rotation.set(0.38, -0.45, 0);
+  basket.group.scale.setScalar(0.72);
+  camera.add(basket.group);
+  const carrier = new Carrier(scene, basket, productMesh);
+  let trolley: ContainerModel | null = null;
+  const parked: ContainerModel[] = [];
+  const ent = layout.entrance;
+  for (let i = 0; i < 3; i++) {
+    const tr = buildTrolley(logo);
+    tr.group.position.set(ent.x0 - 2.6 - i * 0.62, 0, layout.hall.z1 - 1.05);
+    tr.group.rotation.y = Math.PI;
+    scene.add(tr.group);
+    parked.push(tr);
+  }
+  const fixtureBoxes = layout.fixtures.map(fixtureAABB);
+  const trolleyBox = (t: ContainerModel) => {
+    const p = t.group.position;
+    const along = Math.abs(Math.sin(t.group.rotation.y)) > 0.7;
+    const hx = along ? 0.45 : 0.3;
+    const hz = along ? 0.3 : 0.45;
+    return { minX: p.x - hx, maxX: p.x + hx, minZ: p.z - hz, maxZ: p.z + hz };
+  };
+  const solid = () => [...fixtureBoxes, ...parked.map(trolleyBox)];
+  let solidBoxes = solid();
+  const nearTrolley = () => parked.find((t) => Math.hypot(t.group.position.x - player.x, t.group.position.z - player.z) < 1.5) ?? null;
+  const toggleTrolley = () => {
+    if (trolley) {
+      // Leave the trolley where it stands; contents go back into the basket.
+      parked.push(trolley);
+      trolley = null;
+      carrier.setModel(basket);
+      basket.group.visible = true;
+      player.radius = 0.3;
+      ui.toast(t('toast.trolleyLeft'));
+    } else {
+      const t0 = nearTrolley();
+      if (!t0) return ui.toast(t('toast.noTrolley'));
+      parked.splice(parked.indexOf(t0), 1);
+      trolley = t0;
+      carrier.setModel(t0);
+      basket.group.visible = false;
+      player.radius = 0.42;
+      ui.toast(t('toast.trolleyTaken'));
+    }
+    solidBoxes = solid();
+  };
+  // Items already in the cart (restored from the last visit) are in the basket from the start.
+  for (const [id, qty] of cart.items) {
+    const pi = catalog.products.findIndex((p) => p.id === id);
+    const n = catalog.products[pi].unit === 'kg' ? 1 : Math.min(qty, 6);
+    for (let k = 0; k < n; k++) carrier.add(pi, new THREE.Vector3(player.x, 1, player.z));
+  }
+
+  const people = new People(scene, nav, layout, placement, {
+    shoppers: { low: 4, medium: 7, high: 10 }[settings.quality],
+    staff: 2,
+    productMesh,
+    productIds: catalog.products.map((p) => p.id),
+    logo,
+    onScan: (x, z) => sfx.scan(Math.max(0, 1 - Math.hypot(x - player.x, z - player.z) / 12)),
+  });
+  scene.add(people.group);
 
   stage('boot.compile', 82);
   await nextFrame();
@@ -230,10 +323,14 @@ async function start3d(
       if (!paused && playing) input.lock();
     },
     returned: (id, qty) => {
-      for (let k = 0; k < qty; k++) field.putBack(pidx.get(id)!);
+      for (let k = 0; k < qty; k++) {
+        field.putBack(pidx.get(id)!);
+        carrier.remove(pidx.get(id)!);
+      }
     },
     checkoutDone: () => {
       field.restock();
+      carrier.clear();
       guide.clear();
       ui.setGuide(null);
     },
@@ -275,6 +372,10 @@ async function start3d(
     return true;
   }
 
+  function itemPos(pi: number, iid: number): THREE.Vector3 {
+    return new THREE.Vector3().setFromMatrixPosition(field.matrixOf(pi, iid));
+  }
+
   function byIdOf(id: string): Product {
     return catalog.products[pidx.get(id)!];
   }
@@ -290,6 +391,7 @@ async function start3d(
     if (p.unit === 'kg') {
       ui.weigh(p, (kg) => {
         cart.add(p.id, kg);
+        carrier.add(hit.pi, itemPos(hit.pi, hit.iid));
         field.take(hit.pi, hit.iid);
         sfx.take();
         ui.toast(t('toast.addedKg', { name: loc(p.name), kg: formatKg(kg, settings.lang) }));
@@ -302,6 +404,7 @@ async function start3d(
       return;
     }
     cart.add(p.id);
+    carrier.add(hit.pi, itemPos(hit.pi, hit.iid));
     field.take(hit.pi, hit.iid);
     sfx.take();
     const free = p.promo?.type === 'bogo' && cart.qty(p.id) % 2 === 0;
@@ -320,6 +423,7 @@ async function start3d(
     if (p.unit === 'kg') cart.set(p.id, 0);
     else cart.remove(p.id);
     field.putBack(hit.pi);
+    carrier.remove(hit.pi);
     sfx.back();
     ui.toast(t('toast.returned', { name: loc(p.name) }));
   }
@@ -328,7 +432,9 @@ async function start3d(
     if (!playing || ui.isOpen || e.repeat) return;
     if (e.code === 'KeyE' || e.code === 'Enter') take();
     if (e.code === 'KeyQ') putBack();
+    if (e.code === 'KeyT') toggleTrolley();
   });
+  addEventListener('havas:trolley', () => playing && !ui.isOpen && toggleTrolley());
   addEventListener('havas:take', take);
   addEventListener('havas:back', putBack);
   document.addEventListener('pointerlockchange', () => ui.setResumeHint(playing && !ui.isOpen && !input.locked && !input.touch));
@@ -347,6 +453,7 @@ async function start3d(
   enter.focus();
   $('#boot-backend').textContent = `${backend} · ${t(`q.${settings.quality}`)} · ${field.instanceCount.toLocaleString()} ${t('boot.items')}`;
   enter.onclick = () => {
+    people.load().catch((err) => console.warn('people not loaded', err));
     $('#boot').hidden = true;
     $('#hud').hidden = false;
     playing = true;
@@ -365,7 +472,14 @@ async function start3d(
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (playing && !ui.isOpen) {
-      player.update(dt, input, boxes, layout.hall);
+      player.update(dt, input, solidBoxes, layout.hall, people.colliders());
+      if (trolley) {
+        // The trolley rolls ahead of the shopper, handle towards them.
+        const fx = -Math.sin(player.yaw);
+        const fz = -Math.cos(player.yaw);
+        trolley.group.position.set(player.x + fx * 0.78, 0, player.z + fz * 0.78);
+        trolley.group.rotation.y = player.yaw + Math.PI;
+      }
       player.apply(camera, settings.bob);
       const step = Math.floor(player.stepPhase() / Math.PI);
       if (step !== lastStep && player.speed > 0.6) sfx.step();
@@ -375,18 +489,25 @@ async function start3d(
         pickT = 1 / 15;
         const hit = picker.update(camera);
         ui.setTarget(hit ? catalog.products[hit.pi] : null);
-        ui.setPrompt(!hit && nearCheckout() ? t(input.touch ? 'prompt.checkoutTouch' : 'prompt.checkout') : null);
+        ui.setPrompt(
+          hit ? null
+          : nearCheckout() ? t(input.touch ? 'prompt.checkoutTouch' : 'prompt.checkout')
+          : !trolley && nearTrolley() ? t(input.touch ? 'prompt.trolleyTouch' : 'prompt.trolley')
+          : null,
+        );
       }
       if (guide.update(dt, [player.x, player.z]) === 'arrived') {
         ui.setGuide(null);
         ui.toast(t('guide.arrived'));
       } else if (guide.target) ui.setGuide(guide.distance, guide.target.label);
     }
+    carrier.update(dt);
+    people.update(dt, [player.x, player.z], camera);
     renderer.render(scene, camera);
   });
 
   // Debug/test handle (no secrets): lets automated checks drive the shopper.
-  (window as unknown as Record<string, unknown>).__havas = { player, cart, field, guide, ui, picker, camera, backend, LANGS };
+  (window as unknown as Record<string, unknown>).__havas = { player, cart, field, guide, ui, picker, camera, carrier, people, backend, LANGS, toggleTrolley };
 }
 
 boot().catch(showError);

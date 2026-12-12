@@ -1,7 +1,7 @@
 import * as THREE from 'three/webgpu';
 import type { Catalog } from '../core/types';
 import type { Placement } from '../core/placement';
-import type { Atlas } from './labels';
+import type { Atlas, TagAtlas } from './labels';
 import { packMaterials, productGeometry } from './packs';
 
 const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
@@ -15,8 +15,9 @@ export class ProductField {
   readonly meshes: THREE.InstancedMesh[] = [];
   private readonly hidden: number[][] = [];
 
-  constructor(catalog: Catalog, placement: Placement, atlas: Atlas, labelTex: THREE.Texture) {
-    const mats = packMaterials(labelTex);
+  constructor(catalog: Catalog, placement: Placement, atlas: Atlas, labelTex: THREE.Texture, rich = true) {
+    const mats = packMaterials(labelTex, rich);
+    const detail = rich ? 22 : 12;
     const byProduct: Placement['items'][] = catalog.products.map(() => []);
     for (const it of placement.items) byProduct[it.p].push(it);
     const m = new THREE.Matrix4();
@@ -25,7 +26,7 @@ export class ProductField {
     const up = new THREE.Vector3(0, 1, 0);
     catalog.products.forEach((p, pi) => {
       const list = byProduct[pi];
-      const mesh = new THREE.InstancedMesh(productGeometry(p, atlas.cells[pi]), mats[p.pack], Math.max(1, list.length));
+      const mesh = new THREE.InstancedMesh(productGeometry(p, atlas.cells[pi], detail), mats[p.pack], Math.max(1, list.length));
       mesh.count = list.length;
       list.forEach((it, k) => {
         q.setFromAxisAngle(up, it.ry);
@@ -80,7 +81,7 @@ export class ProductField {
 }
 
 /** All shelf-edge price tags as one mesh (one draw call). */
-export function buildTags(placement: Placement, atlas: Atlas, tex: THREE.Texture): THREE.Mesh {
+export function buildTags(placement: Placement, atlas: TagAtlas, tex: THREE.Texture): THREE.Mesh {
   const W = 0.12;
   const H = 0.06;
   const n = placement.tags.length;

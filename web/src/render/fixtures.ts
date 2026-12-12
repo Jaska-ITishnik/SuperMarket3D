@@ -3,9 +3,11 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { SPEC, rotRad } from '../core/fixtures';
 import type { Fixture } from '../core/types';
 
-export const BRAND = { green: 0x138a43, greenDark: 0x0d6331, yellow: 0xffc928, red: 0xd62d20 };
+import { HAVAS_HEX } from '../brand';
 
-type MatKey = 'steel' | 'dark' | 'panel' | 'brand' | 'wood' | 'glow' | 'cold' | 'belt' | 'glass';
+export const BRAND = HAVAS_HEX;
+
+type MatKey = 'steel' | 'dark' | 'panel' | 'brand' | 'yellow' | 'orange' | 'wood' | 'glow' | 'cold' | 'belt' | 'glass';
 
 function materials(): Record<MatKey, THREE.Material> {
   const s = (color: number, roughness: number, metalness = 0, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
@@ -15,6 +17,8 @@ function materials(): Record<MatKey, THREE.Material> {
     dark: s(0x3a3f47, 0.7, 0.1),
     panel: s(0xf1f2f4, 0.8),
     brand: s(BRAND.green, 0.5),
+    yellow: s(BRAND.yellow, 0.45),
+    orange: s(BRAND.orange, 0.5),
     wood: s(0xb98a5a, 0.75),
     glow: s(0xffffff, 1, 0, { emissive: 0xffffff, emissiveIntensity: 1.6 }),
     cold: s(0xdcefff, 0.9, 0, { emissive: 0x9fd4ff, emissiveIntensity: 0.35 }),
@@ -61,14 +65,14 @@ function shelfUnit(b: Builder, f: Fixture, sides: (1 | -1)[], back: MatKey) {
   const backZ = sp.double ? 0 : -d / 2 + 0.03;
   b.box('dark', w, 0.1, d - 0.04, 0, 0, 0);
   b.box(back, w, h, 0.04, 0, 0, backZ);
-  for (const x of [-w / 2, w / 2]) b.box('steel', 0.04, h, d, x, 0, 0);
+  for (const x of [-w / 2, w / 2]) b.box(sp.double ? 'brand' : 'steel', 0.04, h, d, x, 0, 0);
   for (const s of sides) {
     const depth = sp.double ? d / 2 - 0.02 : d - 0.06;
     const cz = sp.double ? (s * d) / 4 : backZ + 0.02 + depth / 2;
     for (const y of levels) {
       b.box('steel', w - 0.04, 0.02, depth, 0, y - 0.02, cz);
       // Brand-coloured shelf edge strip under the price tags.
-      b.box('brand', w - 0.04, 0.035, 0.012, 0, y - 0.055, s * (d / 2 - 0.002));
+      b.box('yellow', w - 0.04, 0.035, 0.012, 0, y - 0.055, s * (d / 2 - 0.002));
     }
   }
 }
@@ -82,10 +86,12 @@ export function buildFixtures(fixtures: Fixture[]): THREE.Group {
       case 'gondola':
         shelfUnit(b, f, [1, -1], 'panel');
         b.box('brand', f.w, 0.08, sp.d, 0, sp.h, 0);
+        b.box('orange', f.w + 0.01, 0.025, sp.d + 0.01, 0, sp.h + 0.08, 0);
         break;
       case 'wallShelf':
         shelfUnit(b, f, [1], 'panel');
         b.box('brand', f.w, 0.1, sp.d, 0, sp.h, 0);
+        b.box('yellow', f.w, 0.025, sp.d + 0.01, 0, sp.h + 0.1, 0);
         break;
       case 'fridge':
         shelfUnit(b, f, [1], 'cold');
@@ -114,11 +120,13 @@ export function buildFixtures(fixtures: Fixture[]): THREE.Group {
       case 'checkout': {
         const { d, h } = sp;
         b.box('dark', f.w, h - 0.05, d, 0, 0, 0);
+        // Havas green front panel with a yellow stripe, facing the customer lane.
+        b.box('brand', f.w - 0.04, h - 0.2, 0.02, 0, 0.08, d / 2 + 0.005);
+        b.box('yellow', f.w - 0.04, 0.05, 0.025, 0, h - 0.25, d / 2 + 0.006);
         b.box('belt', f.w * 0.6, 0.02, d * 0.7, -f.w * 0.18, h - 0.05, 0);
         b.box('steel', f.w * 0.35, 0.04, d * 0.8, f.w * 0.3, h - 0.05, 0);
         b.box('panel', 0.3, 0.25, 0.05, f.w * 0.3, h, -d * 0.3);
         b.box('steel', 0.05, 1.3, 0.05, -f.w / 2 + 0.1, h, -d / 2 + 0.05);
-        b.box('glow', 0.36, 0.22, 0.22, -f.w / 2 + 0.1, h + 1.3, -d / 2 + 0.05);
         break;
       }
       case 'scale':

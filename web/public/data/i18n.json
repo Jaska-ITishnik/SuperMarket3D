@@ -1,132 +1,597 @@
 {
-  "boot.lead": ["Supermarket bo‘ylab yuring, javondan mahsulot oling va kassada to‘lang.", "Пройдитесь по супермаркету, берите товары с полок и оплачивайте на кассе.", "Walk the supermarket, take products off the shelves and pay at the till."],
-  "boot.enter": ["Do‘konga kirish", "Войти в магазин", "Enter the store"],
-  "boot.open2d": ["3D ishlamasa: oddiy katalog", "Если 3D не работает: обычный каталог", "No 3D? Open the plain catalogue"],
-  "boot.gpu": ["Eshiklar ochilmoqda…", "Открываем двери…", "Opening the doors…"],
-  "boot.shelves": ["Javonlar o‘rnatilmoqda…", "Ставим стеллажи…", "Setting up shelves…"],
-  "boot.labels": ["Yorliqlar chop etilmoqda…", "Печатаем этикетки…", "Printing labels…"],
-  "boot.products": ["Mahsulotlar terilmoqda…", "Раскладываем товары…", "Stocking products…"],
-  "boot.compile": ["Chiroqlar yoqilmoqda…", "Включаем свет…", "Switching on the lights…"],
-  "boot.ready": ["Do‘kon ochiq", "Магазин открыт", "The store is open"],
-  "boot.items": ["dona javonda", "товаров на полках", "items on shelves"],
-
-  "demo.badge": ["norasmiy demo", "неофиц. демо", "unofficial demo"],
-  "demo.disclaimer": ["Norasmiy namoyish loyihasi. Havas tarmog‘i bilan bog‘liq emas. Brendlar to‘qima, narxlar va to‘lov namunaviy, hech qanday pul yechilmaydi.", "Неофициальный демонстрационный проект, не связан с сетью Havas. Бренды вымышлены, цены и оплата условные, деньги не списываются.", "Unofficial demo project, not affiliated with the Havas chain. Brands are fictional; prices and payment are for show, no money is charged."],
-
-  "hud.search": ["Qidiruv", "Поиск", "Search"],
-  "hud.map": ["Xarita", "Карта", "Map"],
-  "hud.help": ["Yordam", "Помощь", "Help"],
-  "hud.settings": ["Sozlamalar", "Настройки", "Settings"],
-  "hud.cart": ["Savat", "Корзина", "Cart"],
-
-  "act.take": ["Olish", "Взять", "Take"],
-  "act.back": ["Joyiga qo‘yish", "Вернуть на полку", "Put back"],
-  "act.close": ["Yopish", "Закрыть", "Close"],
-  "act.cancel": ["Bekor qilish", "Отмена", "Cancel"],
-  "act.less": ["Kamaytirish", "Меньше", "Less"],
-  "act.more": ["Ko‘paytirish", "Больше", "More"],
-
-  "unit.kg": ["kg", "кг", "kg"],
-  "unit.m": ["m", "м", "m"],
-  "unit.byWeight": ["Tortib sotiladi", "Весовой товар", "Sold by weight"],
-
-  "cart.title": ["Savat", "Корзина", "Cart"],
-  "cart.empty": ["Savat bo‘sh", "Корзина пуста", "Your cart is empty"],
-  "cart.emptyHint3d": ["Javondagi mahsulotga qarang va E ni bosing (telefonda — yashil tugma).", "Наведитесь на товар и нажмите E (на телефоне — зелёная кнопка).", "Look at a product and press E (on a phone, the green button)."],
-  "cart.emptyHint2d": ["Katalogdan mahsulot qo‘shing.", "Добавьте товары из каталога.", "Add products from the catalogue."],
-  "cart.free": ["Aksiya 1+1: {n} ta tekin", "Акция 1+1: {n} шт. бесплатно", "1+1 deal: {n} free"],
-  "cart.saved": ["Tejaldi", "Экономия", "You save"],
-  "cart.vat": ["shu jumladan QQS 12%", "в т.ч. НДС 12%", "incl. VAT 12%"],
-  "cart.total": ["Jami", "Итого", "Total"],
-  "cart.clear": ["Savatni bo‘shatish", "Очистить корзину", "Empty cart"],
-  "cart.pay": ["Kassada to‘lash", "Оплатить на кассе", "Pay at the till"],
-  "cart.toCheckout": ["Kassaga yo‘l", "Путь к кассе", "Route to the till"],
-
-  "search.title": ["Qidiruv", "Поиск", "Search"],
-  "search.placeholder": ["Mahsulot, brend yoki bo‘lim", "Товар, бренд или отдел", "Product, brand or department"],
-  "search.found": ["Topildi: {n}", "Найдено: {n}", "Found: {n}"],
-  "search.none": ["Hech narsa topilmadi. Mana aksiyadagilar:", "Ничего не найдено. Вот товары по акции:", "Nothing found. Here are today's deals:"],
-  "search.promos": ["Aksiyadagi mahsulotlar", "Товары по акции", "On promotion"],
-  "search.route": ["Yo‘l", "Маршрут", "Route"],
-
-  "map.title": ["Do‘kon xaritasi", "Карта магазина", "Store map"],
-  "map.hint": ["Bo‘limni tanlang — polda yo‘l chiziladi.", "Выберите отдел — путь появится на полу.", "Pick a department and a route appears on the floor."],
-  "map.entrance": ["Kirish", "Вход", "Entrance"],
-  "map.checkout": ["Kassa", "Касса", "Checkout"],
-  "map.you": ["Siz shu yerdasiz", "Вы здесь", "You are here"],
-
-  "guide.started": ["Yo‘l: {name}", "Маршрут: {name}", "Route: {name}"],
-  "guide.arrived": ["Yetib keldingiz", "Вы на месте", "You have arrived"],
-  "guide.noPath": ["Bu joyga yo‘l topilmadi", "Путь не найден", "No route found"],
-  "guide.stop": ["Yo‘lni to‘xtatish", "Остановить маршрут", "Stop route"],
-
-  "toast.added": ["{name} savatga olindi", "{name} в корзине", "{name} added to cart"],
-  "toast.addedKg": ["{name}, {kg} savatga olindi", "{name}, {kg} в корзине", "{name}, {kg} added"],
-  "toast.free": ["{name}: ikkinchisi tekin!", "{name}: второй бесплатно!", "{name}: this one is free!"],
-  "toast.max": ["Bu mahsulotdan ko‘pi bilan 99 dona", "Не больше 99 шт. одного товара", "At most 99 of one product"],
-  "toast.notInCart": ["Bu mahsulot savatda yo‘q", "Этого товара нет в корзине", "This product is not in your cart"],
-  "toast.returned": ["{name} joyiga qo‘yildi", "{name} возвращён на полку", "{name} put back"],
-  "toast.thanks": ["Xaridingiz uchun rahmat!", "Спасибо за покупку!", "Thanks for shopping!"],
-
-  "sr.added": ["{name} savatga qo‘shildi.", "{name} добавлен в корзину.", "{name} added to cart."],
-  "sr.paid": ["To‘lov qabul qilindi: {sum}", "Оплата принята: {sum}", "Payment accepted: {sum}"],
-
-  "prompt.checkout": ["E — kassada to‘lash", "E — оплатить на кассе", "E — pay at the till"],
-  "prompt.checkoutTouch": ["Yashil tugma — kassada to‘lash", "Зелёная кнопка — оплатить", "Green button — pay at the till"],
-  "hint.start": ["Sichqoncha bilan qarang, WASD bilan yuring. H — yordam", "Смотрите мышью, ходите WASD. H — помощь", "Look with the mouse, walk with WASD. H for help"],
-  "hint.startTouch": ["Chap tomonda yuring, o‘ng tomonda qarang", "Слева — ходьба, справа — обзор", "Left side to walk, right side to look"],
-  "hint.resume": ["Davom etish uchun ekranni bosing", "Нажмите на экран, чтобы продолжить", "Click to continue"],
-
-  "pay.title": ["Kassa", "Касса", "Checkout"],
-  "pay.scanning": ["Kassir mahsulotlarni skanerlamoqda…", "Кассир сканирует товары…", "The cashier is scanning…"],
-  "pay.method": ["To‘lov usuli", "Способ оплаты", "Payment"],
-  "pay.card": ["Karta", "Карта", "Card"],
-  "pay.cash": ["Naqd", "Наличные", "Cash"],
-  "pay.qr": ["QR", "QR", "QR"],
-  "pay.do": ["To‘lash", "Оплатить", "Pay"],
-  "pay.demoNote": ["Demo: haqiqiy to‘lov amalga oshirilmaydi.", "Демо: реальная оплата не проводится.", "Demo: no real payment is made."],
-
-  "receipt.title": ["Chek", "Чек", "Receipt"],
-  "receipt.demo": ["norasmiy demo", "неофициальное демо", "unofficial demo"],
-  "receipt.no": ["Chek №", "Чек №", "Receipt #"],
-  "receipt.discount": ["chegirma", "скидка", "discount"],
-  "receipt.vat": ["shu j. QQS 12%", "в т.ч. НДС 12%", "incl. VAT 12%"],
-  "receipt.thanks": ["Xaridingiz uchun rahmat!", "Спасибо за покупку!", "Thank you!"],
-  "receipt.notReal": ["Bu haqiqiy chek emas", "Это не настоящий чек", "This is not a real receipt"],
-  "receipt.new": ["Yangi xarid", "Новая покупка", "New shopping trip"],
-
-  "weigh.title": ["Tarozi", "Весы", "Scale"],
-  "weigh.hint": ["Qancha olasiz? Narx og‘irlikka qarab hisoblanadi.", "Сколько взять? Цена считается по весу.", "How much? The price follows the weight."],
-  "weigh.weight": ["Og‘irlik", "Вес", "Weight"],
-  "weigh.ok": ["Tortib savatga solish", "Взвесить и положить", "Weigh and add"],
-
-  "set.title": ["Sozlamalar", "Настройки", "Settings"],
-  "set.lang": ["Til", "Язык", "Language"],
-  "set.quality": ["Grafika sifati", "Качество графики", "Graphics quality"],
-  "set.qualityNote": ["O‘zgartirilsa sahifa qayta yuklanadi, savat saqlanadi", "Страница перезагрузится, корзина сохранится", "The page reloads; your cart is kept"],
-  "set.sens": ["Sichqoncha sezgirligi", "Чувствительность мыши", "Mouse sensitivity"],
-  "set.sound": ["Tovush", "Звук", "Sound"],
-  "set.bob": ["Qadamda kamera tebranishi", "Покачивание камеры", "Camera bob while walking"],
-  "set.to2d": ["2D katalogga o‘tish", "Перейти в 2D-каталог", "Switch to 2D catalogue"],
-  "set.to3d": ["3D do‘konga qaytish", "Вернуться в 3D", "Back to the 3D store"],
-  "q.low": ["Past", "Низкое", "Low"],
-  "q.medium": ["O‘rtacha", "Среднее", "Medium"],
-  "q.high": ["Yuqori", "Высокое", "High"],
-
-  "help.title": ["Boshqaruv", "Управление", "Controls"],
-  "help.move": ["yurish", "ходьба", "walk"],
-  "help.run": ["tezroq yurish", "быстрее", "run"],
-  "help.look": ["atrofga qarash", "осмотреться", "look around"],
-  "help.mouse": ["Sichqoncha", "Мышь", "Mouse"],
-  "help.click": ["Klik", "Клик", "Click"],
-  "help.touchMove": ["Ekranning chap tomonini bosib suring — yurish.", "Проведите по левой части экрана — ходьба.", "Drag on the left side of the screen to walk."],
-  "help.touchLook": ["O‘ng tomonini suring — atrofga qarash.", "Проведите по правой части — обзор.", "Drag on the right side to look around."],
-  "help.touchTake": ["Yashil tugma — olish, kulrang — joyiga qo‘yish.", "Зелёная кнопка — взять, серая — вернуть.", "Green button takes, grey puts back."],
-
-  "c2.title": ["Havas 3D katalogi", "Каталог Havas 3D", "Havas 3D catalogue"],
-  "c2.lead": ["3D ko‘rinish o‘chirilgan yoki qurilmada ishlamaydi. Savat va kassa xuddi 3D'dagidek ishlaydi.", "3D выключено или не поддерживается. Корзина и касса работают так же, как в 3D.", "3D is off or not supported here. Cart and checkout work just like in 3D."],
-
-  "err.title": ["3D ochilmadi", "3D не запустилось", "3D could not start"],
-  "err.text": ["Brauzeringiz WebGPU ham, WebGL 2 ham bermadi. Do‘konni oddiy katalog ko‘rinishida ochishingiz mumkin.", "Браузер не дал ни WebGPU, ни WebGL 2. Можно открыть магазин как обычный каталог.", "Your browser offered neither WebGPU nor WebGL 2. You can still shop in the plain catalogue."],
-  "err.retry": ["Qayta urinish", "Повторить", "Try again"]
+ "boot.lead": [
+  "Havas supermarketi bo‘ylab yuring, javondan mahsulot olib savatga soling va kassada to‘lang.",
+  "Пройдитесь по супермаркету Havas, кладите товары в корзину и оплачивайте на кассе.",
+  "Walk through the Havas supermarket, fill your basket and pay at the till."
+ ],
+ "boot.enter": [
+  "Do‘konga kirish",
+  "Войти в магазин",
+  "Enter the store"
+ ],
+ "boot.open2d": [
+  "3D ishlamasa: oddiy katalog",
+  "Если 3D не работает: обычный каталог",
+  "No 3D? Open the plain catalogue"
+ ],
+ "boot.gpu": [
+  "Eshiklar ochilmoqda…",
+  "Открываем двери…",
+  "Opening the doors…"
+ ],
+ "boot.shelves": [
+  "Javonlar o‘rnatilmoqda…",
+  "Ставим стеллажи…",
+  "Setting up shelves…"
+ ],
+ "boot.labels": [
+  "Yorliqlar chop etilmoqda…",
+  "Печатаем этикетки…",
+  "Printing labels…"
+ ],
+ "boot.products": [
+  "Mahsulotlar terilmoqda…",
+  "Раскладываем товары…",
+  "Stocking products…"
+ ],
+ "boot.compile": [
+  "Chiroqlar yoqilmoqda…",
+  "Включаем свет…",
+  "Switching on the lights…"
+ ],
+ "boot.ready": [
+  "Do‘kon ochiq",
+  "Магазин открыт",
+  "The store is open"
+ ],
+ "boot.items": [
+  "dona javonda",
+  "товаров на полках",
+  "items on shelves"
+ ],
+ "demo.badge": [
+  "3D do‘kon",
+  "3D магазин",
+  "3D store"
+ ],
+ "hud.search": [
+  "Qidiruv",
+  "Поиск",
+  "Search"
+ ],
+ "hud.map": [
+  "Xarita",
+  "Карта",
+  "Map"
+ ],
+ "hud.help": [
+  "Yordam",
+  "Помощь",
+  "Help"
+ ],
+ "hud.settings": [
+  "Sozlamalar",
+  "Настройки",
+  "Settings"
+ ],
+ "hud.cart": [
+  "Savat",
+  "Корзина",
+  "Cart"
+ ],
+ "act.take": [
+  "Olish",
+  "Взять",
+  "Take"
+ ],
+ "act.back": [
+  "Joyiga qo‘yish",
+  "Вернуть на полку",
+  "Put back"
+ ],
+ "act.close": [
+  "Yopish",
+  "Закрыть",
+  "Close"
+ ],
+ "act.cancel": [
+  "Bekor qilish",
+  "Отмена",
+  "Cancel"
+ ],
+ "act.less": [
+  "Kamaytirish",
+  "Меньше",
+  "Less"
+ ],
+ "act.more": [
+  "Ko‘paytirish",
+  "Больше",
+  "More"
+ ],
+ "unit.kg": [
+  "kg",
+  "кг",
+  "kg"
+ ],
+ "unit.m": [
+  "m",
+  "м",
+  "m"
+ ],
+ "unit.byWeight": [
+  "Tortib sotiladi",
+  "Весовой товар",
+  "Sold by weight"
+ ],
+ "cart.title": [
+  "Savat",
+  "Корзина",
+  "Cart"
+ ],
+ "cart.empty": [
+  "Savat bo‘sh",
+  "Корзина пуста",
+  "Your cart is empty"
+ ],
+ "cart.emptyHint3d": [
+  "Javondagi mahsulotga qarang va E ni bosing (telefonda — yashil tugma).",
+  "Наведитесь на товар и нажмите E (на телефоне — зелёная кнопка).",
+  "Look at a product and press E (on a phone, the green button)."
+ ],
+ "cart.emptyHint2d": [
+  "Katalogdan mahsulot qo‘shing.",
+  "Добавьте товары из каталога.",
+  "Add products from the catalogue."
+ ],
+ "cart.free": [
+  "Aksiya 1+1: {n} ta tekin",
+  "Акция 1+1: {n} шт. бесплатно",
+  "1+1 deal: {n} free"
+ ],
+ "cart.saved": [
+  "Tejaldi",
+  "Экономия",
+  "You save"
+ ],
+ "cart.vat": [
+  "shu jumladan QQS 12%",
+  "в т.ч. НДС 12%",
+  "incl. VAT 12%"
+ ],
+ "cart.total": [
+  "Jami",
+  "Итого",
+  "Total"
+ ],
+ "cart.clear": [
+  "Savatni bo‘shatish",
+  "Очистить корзину",
+  "Empty cart"
+ ],
+ "cart.pay": [
+  "Kassada to‘lash",
+  "Оплатить на кассе",
+  "Pay at the till"
+ ],
+ "cart.toCheckout": [
+  "Kassaga yo‘l",
+  "Путь к кассе",
+  "Route to the till"
+ ],
+ "search.title": [
+  "Qidiruv",
+  "Поиск",
+  "Search"
+ ],
+ "search.placeholder": [
+  "Mahsulot, brend yoki bo‘lim",
+  "Товар, бренд или отдел",
+  "Product, brand or department"
+ ],
+ "search.found": [
+  "Topildi: {n}",
+  "Найдено: {n}",
+  "Found: {n}"
+ ],
+ "search.none": [
+  "Hech narsa topilmadi. Mana aksiyadagilar:",
+  "Ничего не найдено. Вот товары по акции:",
+  "Nothing found. Here are today's deals:"
+ ],
+ "search.promos": [
+  "Aksiyadagi mahsulotlar",
+  "Товары по акции",
+  "On promotion"
+ ],
+ "search.route": [
+  "Yo‘l",
+  "Маршрут",
+  "Route"
+ ],
+ "map.title": [
+  "Do‘kon xaritasi",
+  "Карта магазина",
+  "Store map"
+ ],
+ "map.hint": [
+  "Bo‘limni tanlang — polda yo‘l chiziladi.",
+  "Выберите отдел — путь появится на полу.",
+  "Pick a department and a route appears on the floor."
+ ],
+ "map.entrance": [
+  "Kirish",
+  "Вход",
+  "Entrance"
+ ],
+ "map.checkout": [
+  "Kassa",
+  "Касса",
+  "Checkout"
+ ],
+ "map.you": [
+  "Siz shu yerdasiz",
+  "Вы здесь",
+  "You are here"
+ ],
+ "guide.started": [
+  "Yo‘l: {name}",
+  "Маршрут: {name}",
+  "Route: {name}"
+ ],
+ "guide.arrived": [
+  "Yetib keldingiz",
+  "Вы на месте",
+  "You have arrived"
+ ],
+ "guide.noPath": [
+  "Bu joyga yo‘l topilmadi",
+  "Путь не найден",
+  "No route found"
+ ],
+ "guide.stop": [
+  "Yo‘lni to‘xtatish",
+  "Остановить маршрут",
+  "Stop route"
+ ],
+ "toast.added": [
+  "{name} savatga olindi",
+  "{name} в корзине",
+  "{name} added to cart"
+ ],
+ "toast.addedKg": [
+  "{name}, {kg} savatga olindi",
+  "{name}, {kg} в корзине",
+  "{name}, {kg} added"
+ ],
+ "toast.free": [
+  "{name}: ikkinchisi tekin!",
+  "{name}: второй бесплатно!",
+  "{name}: this one is free!"
+ ],
+ "toast.max": [
+  "Bu mahsulotdan ko‘pi bilan 99 dona",
+  "Не больше 99 шт. одного товара",
+  "At most 99 of one product"
+ ],
+ "toast.notInCart": [
+  "Bu mahsulot savatda yo‘q",
+  "Этого товара нет в корзине",
+  "This product is not in your cart"
+ ],
+ "toast.returned": [
+  "{name} joyiga qo‘yildi",
+  "{name} возвращён на полку",
+  "{name} put back"
+ ],
+ "toast.thanks": [
+  "Xaridingiz uchun rahmat!",
+  "Спасибо за покупку!",
+  "Thanks for shopping!"
+ ],
+ "sr.added": [
+  "{name} savatga qo‘shildi.",
+  "{name} добавлен в корзину.",
+  "{name} added to cart."
+ ],
+ "sr.paid": [
+  "To‘lov qabul qilindi: {sum}",
+  "Оплата принята: {sum}",
+  "Payment accepted: {sum}"
+ ],
+ "prompt.checkout": [
+  "E — kassada to‘lash",
+  "E — оплатить на кассе",
+  "E — pay at the till"
+ ],
+ "prompt.checkoutTouch": [
+  "Yashil tugma — kassada to‘lash",
+  "Зелёная кнопка — оплатить",
+  "Green button — pay at the till"
+ ],
+ "hint.start": [
+  "Sichqoncha bilan qarang, WASD bilan yuring. H — yordam",
+  "Смотрите мышью, ходите WASD. H — помощь",
+  "Look with the mouse, walk with WASD. H for help"
+ ],
+ "hint.startTouch": [
+  "Chap tomonda yuring, o‘ng tomonda qarang",
+  "Слева — ходьба, справа — обзор",
+  "Left side to walk, right side to look"
+ ],
+ "hint.resume": [
+  "Davom etish uchun ekranni bosing",
+  "Нажмите на экран, чтобы продолжить",
+  "Click to continue"
+ ],
+ "pay.title": [
+  "Kassa",
+  "Касса",
+  "Checkout"
+ ],
+ "pay.scanning": [
+  "Kassir mahsulotlarni skanerlamoqda…",
+  "Кассир сканирует товары…",
+  "The cashier is scanning…"
+ ],
+ "pay.method": [
+  "To‘lov usuli",
+  "Способ оплаты",
+  "Payment"
+ ],
+ "pay.card": [
+  "Karta",
+  "Карта",
+  "Card"
+ ],
+ "pay.cash": [
+  "Naqd",
+  "Наличные",
+  "Cash"
+ ],
+ "pay.qr": [
+  "QR",
+  "QR",
+  "QR"
+ ],
+ "pay.do": [
+  "To‘lash",
+  "Оплатить",
+  "Pay"
+ ],
+ "pay.demoNote": [
+  "Demo: haqiqiy to‘lov amalga oshirilmaydi.",
+  "Демо: реальная оплата не проводится.",
+  "Demo: no real payment is made."
+ ],
+ "receipt.title": [
+  "Chek",
+  "Чек",
+  "Receipt"
+ ],
+ "receipt.demo": [
+  "Virtual do‘kon",
+  "Виртуальный магазин",
+  "Virtual store"
+ ],
+ "receipt.no": [
+  "Chek №",
+  "Чек №",
+  "Receipt #"
+ ],
+ "receipt.discount": [
+  "chegirma",
+  "скидка",
+  "discount"
+ ],
+ "receipt.vat": [
+  "shu j. QQS 12%",
+  "в т.ч. НДС 12%",
+  "incl. VAT 12%"
+ ],
+ "receipt.thanks": [
+  "Xaridingiz uchun rahmat!",
+  "Спасибо за покупку!",
+  "Thank you!"
+ ],
+ "receipt.notReal": [
+  "Demo chek: to‘lov o‘tkazilmagan",
+  "Демо-чек: оплата не проводилась",
+  "Demo receipt: nothing was charged"
+ ],
+ "receipt.new": [
+  "Yangi xarid",
+  "Новая покупка",
+  "New shopping trip"
+ ],
+ "weigh.title": [
+  "Tarozi",
+  "Весы",
+  "Scale"
+ ],
+ "weigh.hint": [
+  "Qancha olasiz? Narx og‘irlikka qarab hisoblanadi.",
+  "Сколько взять? Цена считается по весу.",
+  "How much? The price follows the weight."
+ ],
+ "weigh.weight": [
+  "Og‘irlik",
+  "Вес",
+  "Weight"
+ ],
+ "weigh.ok": [
+  "Tortib savatga solish",
+  "Взвесить и положить",
+  "Weigh and add"
+ ],
+ "set.title": [
+  "Sozlamalar",
+  "Настройки",
+  "Settings"
+ ],
+ "set.lang": [
+  "Til",
+  "Язык",
+  "Language"
+ ],
+ "set.quality": [
+  "Grafika sifati",
+  "Качество графики",
+  "Graphics quality"
+ ],
+ "set.qualityNote": [
+  "O‘zgartirilsa sahifa qayta yuklanadi, savat saqlanadi",
+  "Страница перезагрузится, корзина сохранится",
+  "The page reloads; your cart is kept"
+ ],
+ "set.sens": [
+  "Sichqoncha sezgirligi",
+  "Чувствительность мыши",
+  "Mouse sensitivity"
+ ],
+ "set.sound": [
+  "Tovush",
+  "Звук",
+  "Sound"
+ ],
+ "set.bob": [
+  "Qadamda kamera tebranishi",
+  "Покачивание камеры",
+  "Camera bob while walking"
+ ],
+ "set.to2d": [
+  "2D katalogga o‘tish",
+  "Перейти в 2D-каталог",
+  "Switch to 2D catalogue"
+ ],
+ "set.to3d": [
+  "3D do‘konga qaytish",
+  "Вернуться в 3D",
+  "Back to the 3D store"
+ ],
+ "q.low": [
+  "Past",
+  "Низкое",
+  "Low"
+ ],
+ "q.medium": [
+  "O‘rtacha",
+  "Среднее",
+  "Medium"
+ ],
+ "q.high": [
+  "Yuqori",
+  "Высокое",
+  "High"
+ ],
+ "help.title": [
+  "Boshqaruv",
+  "Управление",
+  "Controls"
+ ],
+ "help.move": [
+  "yurish",
+  "ходьба",
+  "walk"
+ ],
+ "help.run": [
+  "tezroq yurish",
+  "быстрее",
+  "run"
+ ],
+ "help.look": [
+  "atrofga qarash",
+  "осмотреться",
+  "look around"
+ ],
+ "help.mouse": [
+  "Sichqoncha",
+  "Мышь",
+  "Mouse"
+ ],
+ "help.click": [
+  "Klik",
+  "Клик",
+  "Click"
+ ],
+ "help.touchMove": [
+  "Ekranning chap tomonini bosib suring — yurish.",
+  "Проведите по левой части экрана — ходьба.",
+  "Drag on the left side of the screen to walk."
+ ],
+ "help.touchLook": [
+  "O‘ng tomonini suring — atrofga qarash.",
+  "Проведите по правой части — обзор.",
+  "Drag on the right side to look around."
+ ],
+ "help.touchTake": [
+  "Yashil tugma — olish, kulrang — joyiga qo‘yish.",
+  "Зелёная кнопка — взять, серая — вернуть.",
+  "Green button takes, grey puts back."
+ ],
+ "c2.title": [
+  "Havas katalogi",
+  "Каталог Havas",
+  "Havas catalogue"
+ ],
+ "c2.lead": [
+  "3D ko‘rinish o‘chirilgan yoki qurilmada ishlamaydi. Savat va kassa xuddi 3D'dagidek ishlaydi.",
+  "3D выключено или не поддерживается. Корзина и касса работают так же, как в 3D.",
+  "3D is off or not supported here. Cart and checkout work just like in 3D."
+ ],
+ "err.title": [
+  "3D ochilmadi",
+  "3D не запустилось",
+  "3D could not start"
+ ],
+ "err.text": [
+  "Brauzeringiz WebGPU ham, WebGL 2 ham bermadi. Do‘konni oddiy katalog ko‘rinishida ochishingiz mumkin.",
+  "Браузер не дал ни WebGPU, ни WebGL 2. Можно открыть магазин как обычный каталог.",
+  "Your browser offered neither WebGPU nor WebGL 2. You can still shop in the plain catalogue."
+ ],
+ "err.retry": [
+  "Qayta urinish",
+  "Повторить",
+  "Try again"
+ ],
+ "demo.payNote": [
+  "To‘lov namunaviy: haqiqiy pul yechilmaydi.",
+  "Оплата условная: реальные деньги не списываются.",
+  "Payment is simulated: no real money is charged."
+ ],
+ "prompt.trolley": [
+  "T — aravachani olish",
+  "T — взять тележку",
+  "T — take a trolley"
+ ],
+ "prompt.trolleyTouch": [
+  "Aravacha tugmasi — aravachani olish",
+  "Кнопка тележки — взять",
+  "Trolley button — take it"
+ ],
+ "toast.trolleyTaken": [
+  "Aravacha siz bilan. T — qoldirish",
+  "Тележка с вами. T — оставить",
+  "Trolley taken. T to leave it"
+ ],
+ "toast.trolleyLeft": [
+  "Aravacha qoldirildi, mahsulotlar savatchada",
+  "Тележка оставлена, товары в корзинке",
+  "Trolley left; items moved to the basket"
+ ],
+ "toast.noTrolley": [
+  "Yaqinda aravacha yo‘q: ular kirish yonida",
+  "Рядом нет тележки: они у входа",
+  "No trolley nearby: they are by the entrance"
+ ],
+ "act.trolley": [
+  "Aravacha",
+  "Тележка",
+  "Trolley"
+ ],
+ "help.trolley": [
+  "aravachani olish / qoldirish",
+  "взять / оставить тележку",
+  "take / leave a trolley"
+ ]
 }

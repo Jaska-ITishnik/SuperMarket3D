@@ -3,24 +3,24 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#138a43">
-    <title>Havas 3D — norasmiy demo</title>
+    <meta name="theme-color" content="#356C2D">
+    <title>Havas 3D — virtual supermarket</title>
     <meta name="description"
           content="Havas 3D: supermarket bo‘ylab 3D sayr, savat va demo kassa. Norasmiy namoyish loyihasi.">
-    <meta property="og:title" content="Havas 3D — norasmiy demo">
+    <meta property="og:title" content="Havas 3D — virtual supermarket">
+<meta property="og:image" content="brand/havas-logo.svg">
     <meta property="og:description"
           content="Brauzerda 3D supermarket: yuring, mahsulot oling, kassada demo to‘lov qiling.">
     <meta property="og:type" content="website">
-    <meta name="robots" content="noindex">
-    <link rel="manifest" href="manifest.webmanifest">
-    <link rel="icon" href="icon.svg" type="image/svg+xml">
+        <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="brand/havas-logo.svg" type="image/svg+xml">
 </head>
 <body>
-<canvas id="view" tabindex="-1" aria-label="3D do‘kon"></canvas>
+<canvas id="view" tabindex="-1" aria-label="Havas 3D do‘kon"></canvas>
 
 <main id="boot" class="boot">
     <div class="boot-card">
-        <div class="boot-logo" aria-hidden="true">H</div>
+        <img class="boot-logo" src="brand/havas-logo.svg" alt="Havas">
         <h1>Havas 3D</h1>
         <p class="boot-lead" data-i18n="boot.lead"></p>
         <div class="seg boot-langs" role="group" aria-label="Til / Язык / Language">
@@ -39,8 +39,7 @@
                 data-i18n="hud.help"></span></p>
         <p class="boot-alt"><a href="?mode=2d" data-i18n="boot.open2d"></a></p>
         <p id="boot-backend" class="boot-backend"></p>
-        <p class="boot-disclaimer" data-i18n="demo.disclaimer"></p>
-    </div>
+        </div>
 </main>
 
 <div id="hud" class="hud" hidden></div>

@@ -100,6 +100,20 @@ P = [
  ("carrot","","veg",("Sabzi","Морковь","Carrots"),"1 kg",9000,"kg","produce",[.035,.035,.18],"#ef6c00","#ffffff","#2e7d32",None),
 ]
 
+# Picture printed on the pack (emoji drawn on the label; the UI falls back gracefully without colour emoji).
+ART = {
+ "milk-32":"🥛","milk-15":"🥛","kefir":"🥛","yogurt-straw":"🍓","yogurt-peach":"🍑","smetana":"🥄","cheese":"🧀","butter":"🧈",
+ "water-15":"💧","water-05":"💧","water-gas":"🫧","juice-apple":"🍏","juice-orange":"🍊","juice-cherry":"🍒","cola":"🥤",
+ "lemonade":"🍋","ice-tea":"🧊","bread-white":"🍞","bread-rye":"🍞","baton":"🥖","lavash":"🫓","cookies-choc":"🍪",
+ "crackers":"🍘","wafers":"🧇","rice":"🍚","pasta":"🍝","flour":"🌾","buckwheat":"🌾","sugar":"🍬","salt":"🧂","oil":"🌻",
+ "tea-black":"🍃","tea-green":"🍵","coffee":"☕","cocoa":"🍫","chips-salt":"🥔","chips-cheese":"🧀","nuts":"🥜","seeds":"🌻",
+ "choc-milk":"🍫","choc-dark":"🍫","candy":"🍬","halva":"🥮","detergent":"🫧","dish":"🍋","soap":"🌸","towels":"🧻",
+ "toilet":"🧻","plombir":"🍦","icecream-choc":"🍨","chuchvara":"🥟",
+}
+# Realistic pack shapes for some products (gable-top cartons, cups).
+PACK = {"milk-32":"carton","milk-15":"carton","juice-apple":"carton","juice-orange":"carton","juice-cherry":"carton",
+        "yogurt-straw":"cup","yogurt-peach":"cup","smetana":"cup"}
+
 def promo(p):
     if p is None: return None
     return {"type": "sale", "old": p[1]} if p[0] == "sale" else {"type": "bogo"}
@@ -109,8 +123,8 @@ out = {
     "products": [
         {k: v for k, v in {
             "id": i, "brand": b, "cat": c, "name": dict(zip(("uz", "ru", "en"), n)), "size": s,
-            "price": pr, "unit": u, "pack": pk, "dims": d, "colors": {"bg": bg, "fg": fg, "cap": cap},
-            "promo": promo(pm),
+            "price": pr, "unit": u, "pack": PACK.get(i, pk), "dims": d, "colors": {"bg": bg, "fg": fg, "cap": cap},
+            "promo": promo(pm), "art": ART.get(i),
         }.items() if v is not None}
         for (i, b, c, n, s, pr, u, pk, d, bg, fg, cap, pm) in P
     ],

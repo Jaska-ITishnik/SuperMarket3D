@@ -1,7 +1,8 @@
-# Havas 3D — norasmiy demo prototip
+# Havas 3D — virtual supermarket
 
-Brauzerda ishlaydigan 3D supermarket: zalda yurish, javondan mahsulot olish, tarozi, savat,
-kassa va chek. Havas tarmog'i bilan bog'liq emas; brendlar to'qima, to'lov namunaviy.
+Havas uchun brauzerda ishlaydigan 3D supermarket: zalda yurish, javondan mahsulot olib savatcha yoki
+aravachaga solish, tarozi, kassa va chek. Do'konda kassirlar, xodimlar va xaridorlar harakatlanadi.
+To'lov namunaviy (haqiqiy pul yechilmaydi).
 
 ## Ishga tushirish
 
@@ -22,10 +23,23 @@ URL parametrlari: `?mode=2d` (3D'siz katalog), `?renderer=webgl` (WebGL 2 ni maj
 | `scripts/gen_catalog.py` | Katalogni qulay jadvaldan qayta yaratadi |
 | `src/core/` | 3D'siz mantiq: savat, narx/aksiya/QQS, qidiruv, A* yo'l, mahsulotlarni javonga terish |
 | `src/render/` | three.js (WebGPU → WebGL 2): zal, jihozlar, qadoq shablonlari, Canvas yorliq atlasi, instancing |
-| `src/game/` | Yurish va to'qnashuv, nishonga olish, poldagi yo'l, sintez tovushlar |
+| `src/game/` | Yurish va to'qnashuv, nishonga olish, poldagi yo'l, odamlar (`people.ts`), sintez tovushlar |
+| `src/render/carrier.ts` | Savatcha va aravacha; olingan mahsulot uchib kelib ichiga joylashadi |
 | `src/ui/`, `src/catalog2d/` | HTML interfeys va 2D zaxira katalog |
 
-Yangi mahsulot: `catalog.json`ga bitta yozuv (`pack`, `dims`, `colors`) — 3D model ham, yorliq ham avtomatik yasaladi.
+Yangi mahsulot: `catalog.json`ga bitta yozuv (`pack`, `dims`, `colors`, `art`) — 3D model ham, yorliq ham avtomatik yasaladi.
+Haqiqiy qadoq rasmi: rasmni `public/products/` ga qo'ying va mahsulotga `"image": "products/<id>.webp"` qo'shing —
+rasm mahsulotning old tomoniga bosiladi (yon tomonlari, shtrix-kod va shakl avtomatik qoladi).
+
+Qadoq shakllari (`pack`): `box`, `carton` (sut/sharbat), `can`, `cup` (yogurt), `bottle`, `pouch`, `tray`, `produce`.
+
+## Brend va resurslar
+
+| Fayl | Manba |
+|---|---|
+| `src/brand.ts`, `public/brand/havas-logo.svg` | Havas ranglari (#356C2D, #FADF00, #E96023), rasmiy logo — havasfood.uz |
+| `@fontsource/montserrat` | Montserrat shrifti (OFL), havasfood.uz bilan bir xil |
+| `public/models/human.fbx` | Quaternius "Animated Human", CC0 (litsenziya fayli yonida) |
 Yangi javon: `layout.json`ga bitta jihoz (`type`, `x`, `z`, `rot`, `w`, `cats`).
 
 ## Korzinka 3D'ga nisbatan tuzatilganlar

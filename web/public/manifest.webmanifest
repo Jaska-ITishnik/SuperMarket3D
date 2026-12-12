@@ -1,10 +1,16 @@
 {
-  "name": "Havas 3D — norasmiy demo",
+  "name": "Havas 3D — virtual supermarket",
   "short_name": "Havas 3D",
   "start_url": "./",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#f6f3ec",
-  "theme_color": "#138a43",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "background_color": "#356C2D",
+  "theme_color": "#356C2D",
+  "icons": [
+    {
+      "src": "brand/havas-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }

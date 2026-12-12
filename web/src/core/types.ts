@@ -2,7 +2,7 @@ export type Lang = 'uz' | 'ru' | 'en';
 export const LANGS: Lang[] = ['uz', 'ru', 'en'];
 export type L10n = Record<Lang, string>;
 
-export type Pack = 'box' | 'can' | 'bottle' | 'pouch' | 'tray' | 'produce';
+export type Pack = 'box' | 'carton' | 'can' | 'cup' | 'bottle' | 'pouch' | 'tray' | 'produce';
 export type Promo = { type: 'sale'; old: number } | { type: 'bogo' };
 
 export interface Product {
@@ -19,6 +19,10 @@ export interface Product {
   dims: [number, number, number];
   colors: { bg: string; fg: string; cap: string };
   promo?: Promo;
+  /** Emoji printed on the pack. */
+  art?: string;
+  /** Optional real packshot (path under public/), drawn on the front instead of the generated label. */
+  image?: string;
 }
 
 export interface Category {

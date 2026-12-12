@@ -79,7 +79,7 @@ export class UI {
     const btn = (name: PanelName, ico: string, label: string, key: string, extra?: Node) =>
       h('button', { class: `hud-btn hud-${name}`, 'data-i18n-label': label, title: key, onclick: () => this.open(name) }, icon(ico), extra);
     const bar = h('div', { class: 'hud-bar' },
-      h('div', { class: 'hud-brand' }, h('span', { class: 'logo-dot', 'aria-hidden': 'true' }, 'H'), h('span', {}, 'Havas 3D'), h('small', { 'data-i18n': 'demo.badge' })),
+      h('div', { class: 'hud-brand' }, h('img', { class: 'logo-img', src: 'brand/havas-logo.svg', alt: '' }), h('span', {}, 'HAVAS'), h('small', { 'data-i18n': 'demo.badge' })),
       h('div', { class: 'hud-actions' },
         btn('search', 'search', 'hud.search', 'F'),
         this.host.mode === '3d' ? btn('map', 'map', 'hud.map', 'M') : null,
@@ -101,6 +101,7 @@ export class UI {
         ),
         h('div', { class: 'touch-btns only-touch' },
           h('button', { class: 'tbtn tbtn-back', 'data-i18n-label': 'act.back', onclick: () => dispatchEvent(new CustomEvent('havas:back')) }, icon('undo')),
+          h('button', { class: 'tbtn tbtn-cart', 'data-i18n-label': 'act.trolley', onclick: () => dispatchEvent(new CustomEvent('havas:trolley')) }, icon('cart')),
           h('button', { class: 'tbtn tbtn-take', 'data-i18n-label': 'act.take', onclick: () => dispatchEvent(new CustomEvent('havas:take')) }, icon('hand')),
         ),
         h('div', { class: 'resume', hidden: true, 'data-i18n': 'hint.resume' }),
@@ -484,7 +485,7 @@ export class UI {
         this.host.mode === '3d' ? h('label', { class: 'row' }, h('span', {}, t('set.sens')), sens) : null,
         toggle('sound', 'set.sound'),
         this.host.mode === '3d' ? toggle('bob', 'set.bob') : null,
-        h('p', { class: 'dim small' }, t('demo.disclaimer')),
+        h('p', { class: 'dim small' }, t('demo.payNote')),
       ].filter(Boolean) as Node[],
       foot: [other],
     };
@@ -507,6 +508,7 @@ export class UI {
           row([t('help.mouse')], 'help.look'),
           row(['E', t('help.click')], 'act.take'),
           row(['Q'], 'act.back'),
+          row(['T'], 'help.trolley'),
           row(['B'], 'hud.cart'),
           row(['F', '/'], 'hud.search'),
           row(['M'], 'hud.map'),
@@ -519,7 +521,7 @@ export class UI {
           h('li', {}, t('help.touchLook')),
           h('li', {}, t('help.touchTake')),
         ),
-        h('p', { class: 'dim small' }, t('demo.disclaimer')),
+        h('p', { class: 'dim small' }, t('demo.payNote')),
       ],
     };
   }
@@ -580,7 +582,7 @@ export class UI {
     };
     const lines: string[] = [];
     const center = (s: string) => ' '.repeat(Math.max(0, Math.floor((W - s.length) / 2))) + s;
-    lines.push(center('HAVAS 3D'), center(t('receipt.demo')), '-'.repeat(W));
+    lines.push(center('HAVAS'), center(t('receipt.demo')), '-'.repeat(W));
     lines.push(pad(`${t('receipt.no')} ${r.no}`, r.date.toLocaleString(lang === 'en' ? 'en-GB' : lang === 'ru' ? 'ru-RU' : 'uz-UZ', { dateStyle: 'short', timeStyle: 'short' })));
     lines.push('-'.repeat(W));
     for (const l of r.summary.lines) {
